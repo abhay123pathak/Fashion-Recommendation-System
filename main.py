@@ -9,8 +9,14 @@ from tensorflow.keras.layers import GlobalMaxPooling2D
 from tensorflow.keras.preprocessing import image
 from tensorflow.keras.applications.resnet50 import ResNet50, preprocess_input
 from numpy.linalg import norm
-feature_list = np.array(pickle.load(open('embeddings.pkl', 'rb')))
-filenames=pickle.load(open('filenames.pkl', 'rb'))
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+part1 = np.load(BASE_DIR / "embeddings_1.npz")["emb"]
+part2 = np.load(BASE_DIR / "embeddings_2.npz")["emb"]
+feature_list = np.concatenate([part1, part2], axis=0).astype(np.float32)
+
+with open(BASE_DIR / "filenames.pkl", "rb") as f:
+  filenames = pickle.load(f)
 model = ResNet50(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
 model.trainable = False
 

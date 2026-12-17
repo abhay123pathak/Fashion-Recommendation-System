@@ -20,3 +20,5 @@ images/
 uploads/
 sample/
 *.pkl
+embeddings.pkl
+embeddings.pkl.gz
