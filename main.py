@@ -69,26 +69,36 @@ if uploaded_file is not None:
 
     # show
     def get_local_image_path(stored_path):
-        if os.path.exists(stored_path):
-            return stored_path
-        return os.path.join("images", os.path.basename(stored_path))
+        p = Path(str(stored_path))
+        candidates = [
+            p,
+            BASE_DIR / p,
+            BASE_DIR / "images" / p.name,
+        ]
+        for candidate in candidates:
+            if candidate.is_file():
+                return str(candidate)
+        return None
 
 
     col1, col2, col3, col4, col5 = st.columns(5)
 
-    with col1:
-        st.image(get_local_image_path(filenames[indices[0][0]]))
-    with col2:
-        st.image(get_local_image_path(filenames[indices[0][1]]))
-    with col3:
-        st.image(get_local_image_path(filenames[indices[0][2]]))
-    with col4:
-        st.image(get_local_image_path(filenames[indices[0][3]]))
-    with col5:
-        st.image(get_local_image_path(filenames[indices[0][4]]))
 
-   else:
-       st.header("some error occured in file upload")
+   def show_recommended_image(col, idx):
+       img_path = get_local_image_path(filenames[indices[0][idx]])
+       with col:
+           if img_path:
+               st.image(img_path)
+           else:
+               st.caption("Image unavailable")
+
+
+   show_recommended_image(col1, 0)
+   show_recommended_image(col2, 1)
+   show_recommended_image(col3, 2)
+   show_recommended_image(col4, 3)
+   show_recommended_image(col5, 4)
+
 
 
 
