@@ -25,12 +25,15 @@ model = tensorflow.keras.Sequential([
     GlobalMaxPooling2D()
 ])
 def save_uploaded_file(uploaded_file):
- try:
-     with open(os.path.join('uploads', uploaded_file.name), 'wb') as f:
-         f.write(uploaded_file.getbuffer())
-     return 1
- except:
-   return 0
+  try:
+    upload_dir = BASE_DIR / "uploads"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    with open(upload_dir / uploaded_file.name, "wb") as f:
+      f.write(uploaded_file.getbuffer())
+    return 1
+  except Exception as e:
+    st.error(f"Upload error: {e}")
+    return 0
 
 def feature_extraction(image_path,model):
     img = image.load_img(image_path, target_size=(224,224))
