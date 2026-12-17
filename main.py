@@ -90,7 +90,7 @@ if uploaded_file is not None:
            if img_path:
                st.image(img_path)
            else:
-               st.caption("Image unavailable")
+               st.caption(Path(str(filenames[indices[0][idx]])).name)
 
 
    show_recommended_image(col1, 0)
